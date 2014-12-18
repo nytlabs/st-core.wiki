@@ -1,0 +1,28 @@
+# Basics
+
+`stcore` consists of blocks and connections. `stcore` works by passing messages between blocks along connections. Each block operates on the messages it receives following a set of simple rules:
+* a block does not accept new messages until it has emitted (or otherwise dealt with) its current messages.
+* a block does not process its current messages until all its inbound routes are satisfied.
+
+# Stores, streams, and pollables
+
+`stcore` provides three additional elements to the language:
+* _store_: maintain state in a number of different ways, including single values, key-value stores, and priority queues.
+* _stream_: provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems
+* _pollable_: these are resources that can be regularly polled, such as filesystems and HTTP-based APIs.
+
+# Composing
+
+`stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obeys the rules above. A composed block obeys an additional set of rules:
+* any _store_ accessed by the composed block is locked until that block has completely finished processing
+* any _pollable_ accessed by the composed block generates [promises](http://en.wikipedia.org/wiki/Futures_and_promises) that are resolved before exiting the block.
+
+The first rule of a composed block allows the user to create complex atomic operations against a store. For example, a key-value get operation followed by a key-value set operation can be made into a single atomic operation, allowing for complex systems to be designed whilst retaining complete control of shared memory. 
+
+The second rule of a composed block allows the user to design systems to manage asynchronous operations with external resources. For example, outside of a composition if a block polls an HTTP API that introduces network lag, the API would have to return its result before the next poll can occur in order to satisfy the basic block rules. Hence, for every message, `stcore` would have to wait for the network lag before proceeding. Inside a composition, the poll would return a promise that would progress through downstream blocks immediately. The promise must resolve before being emitted from the composed block, meaning that the block only suffers an initial one-time lag from the HTTP API rather than a per-message lag. 
+
+# Grouping
+
+`stcore` allows for groups of blocks to be collected together and labelled. Unlike composition, this has no effect on the operation of the collection of blocks, but does allow for re-use and sharing of useful patterns. 
+
+The grouping mechanism in `stcore` maintains a tree structure. All elements of a pattern live either in the top-level root group or in a lower level group. This means that the grouping mechanism can also be used by front-end clients to implement user sessions, or a Matryoshka-doll like inspection of system elements. 
