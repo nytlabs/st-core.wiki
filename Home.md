@@ -1,3 +1,3 @@
-* Language Definition
-* Block Reference
+* [Language Defintion](language)
+* [Block Reference](blocks)
 * Example patterns
