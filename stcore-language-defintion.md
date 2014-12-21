@@ -1,7 +1,7 @@
 # Basics
 
 `stcore` consists of blocks and connections. `stcore` works by passing messages between blocks along connections. Each block operates on the messages it receives following a set of simple rules:
-* a block does not accept new messages until it has emitted (or otherwise dealt with) its current messages.
+* a block does not accept new messages until it has processed, and optionally emitted, its current messages.
 * a block does not process its current messages until all its inbound routes are satisfied.
 
 # Stores, streams, and pollables
