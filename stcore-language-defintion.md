@@ -4,18 +4,17 @@
 * a block does not accept new messages until it has processed, and optionally emitted, its current messages.
 * a block does not process its current messages until all its inbound routes are satisfied.
 
-# Stores, streams, and pollables
+# Stores and Streams
 
-`stcore` provides three additional elements to the language:
+`stcore` provides two additional elements to the language:
 * _store_: maintain state in a number of different ways, including single values, key-value stores, and priority queues.
 * _stream_: provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems
-* _pollable_: these are resources that can be regularly polled, such as filesystems and HTTP-based APIs.
 
 # Composing
 
 `stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obeys the rules above. A composed block obeys an additional set of rules:
 * any _store_ accessed by the composed block is locked until that block has completely finished processing
-* any _pollable_ accessed by the composed block generates [promises](http://en.wikipedia.org/wiki/Futures_and_promises) that are resolved before exiting the block.
+* messages entering the composed block generates [promises](http://en.wikipedia.org/wiki/Futures_and_promises) that are resolved before exiting the block.
 
 The first rule of a composed block allows the user to create complex atomic operations against a store. For example, a key-value get operation followed by a key-value set operation can be made into a single atomic operation, allowing for complex systems to be designed whilst retaining complete control of shared memory. 
 
