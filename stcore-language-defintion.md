@@ -21,8 +21,8 @@ Each source has a set of associated blocks that provide access to that source. F
 
 Each block operates on the messages it receives following a set of simple rules:
 * a block does not accept new messages until it has processed its current messages.
-* a block does not process its current messages until all its inbound routes are satisfied.
-* any source accessed by the composed block is locked until that block has completely finished processing
+* a block does not proceed until all its inbound routes are satisfied.
+* any source accessed by a block is locked until that block has finished processing.
 
 # Composing
 
