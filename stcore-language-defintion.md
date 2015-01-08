@@ -6,22 +6,24 @@ A block performs a single operation on its inbound messages. This might be somet
 
 A block has a set of inbound routes and a set of outbound routes. Data flows from outbound routes and to inbound routes. Each inbound route has a _path_ which defines how data should be extracted from an inbound message and an optional _value_ which sets that route to a constant value. 
 
-Each block operates on the messages it receives following a set of simple rules:
-* a block does not accept new messages until it has processed its current messages.
-* a block does not process its current messages until all its inbound routes are satisfied.
-
 # Sources
 
 `stcore` provides an additional elements to the language known as a _source_. Sources represent external entities like stores or streams. For example, a source can be used to maintain state in a number of different ways, including single values, key-value stores, and priority queues. They also provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems.
 
 Each source has a set of associated blocks that provide access to that source. For example the key-value store has, associated with it, get and set blocks that read and write to the source respectively. 
 
+# Block Rules
+
+Each block operates on the messages it receives following a set of simple rules:
+* a block does not accept new messages until it has processed its current messages.
+* a block does not process its current messages until all its inbound routes are satisfied.
+* any source accessed by the composed block is locked until that block has completely finished processing
+
 # Composing
 
-`stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obey the block rules above. A composed block obeys an additional rule:
-* any _store_ accessed by the composed block is locked until that block has completely finished processing
+`stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obey the block rules above.
 
-The first rule of a composed block allows the user to create complex atomic operations against a store. For example, a key-value get operation followed by a key-value set operation can be made into a single atomic operation, allowing for complex systems to be designed whilst retaining complete control of shared memory. 
+The third block rule allows the user to create complex atomic operations against a store. For example, a key-value get operation followed by a key-value set operation can be made into a single atomic operation, allowing for complex systems to be designed whilst retaining complete control of shared memory. 
 
 In addition, messages entering the composed block generate [promises](http://en.wikipedia.org/wiki/Futures_and_promises) that are resolved before exiting the block. This allows the user to design systems to manage asynchronous operations with external resources. For example, outside of a composition if a block polls an HTTP API that introduces network lag, the API would have to return its result before the next poll can occur in order to satisfy the basic block rules. Hence, for every message, `stcore` would have to wait for the network lag before proceeding. Inside a composition, the poll would return a promise that would progress through downstream blocks immediately. The promise must resolve before being emitted from the composed block, meaning that the block only suffers an initial one-time lag from the HTTP API rather than a per-message lag. 
 
