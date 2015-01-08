@@ -1,6 +1,8 @@
 # Basics
 
-`stcore` consists of blocks and connections. `stcore` works by passing messages between blocks along connections. A block performs a single operation on its inbound messages. This might be something as simple as summation, or something more complex like perform an HTTP GET request.
+`stcore` consists of blocks and connections. `stcore` works by passing messages between blocks along connections. 
+
+A block performs a single operation on its inbound messages. This might be something as simple as summation, or something more complex like perform an HTTP GET request.
 
 Each block operates on the messages it receives following a set of simple rules:
 * a block does not accept new messages until it has processed its current messages.
