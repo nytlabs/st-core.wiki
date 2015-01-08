@@ -9,7 +9,7 @@
 
 A block performs a single operation on its inbound messages. This might be something as simple as a sum, or something more complex like performing an HTTP GET request based on the inbound message.
 
-A block has a set of inbound routes and a set of outbound routes. Data flows from outbound routes and to inbound routes. Each inbound route has a _path_ which defines how data should be extracted from an inbound message and an optional _value_ which sets that route to a constant value. 
+A block has a set of inbound routes and a set of outbound routes. Data flows from outbound routes and to inbound routes. Each inbound route has a _path_ which defines how data should be extracted from an inbound message. Paths are written using a simple accessor language called [go-fetch](https://github.com/nikhan/go-fetch). Each inbound route has an optional _value_ which sets that route to a constant value. 
 
 # Sources
 
