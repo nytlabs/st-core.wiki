@@ -1,6 +1,11 @@
 # Blocks, Connections, and Messages
 
-`stcore` consists of _blocks_ and _connections_. `stcore` works by passing messages between blocks along connections. A _message_ can be anything that is valid JSON: numbers, strings, booleans, arrays, and objects. 
+`stcore` consists of _blocks_ and _connections_. `stcore` works by passing messages between blocks along connections. A _message_ can be anything that is valid JSON: 
+* numbers: `4.2`
+* strings: `foo`
+* booleans: `true`
+* arrays: `['a','b','c']`
+* objects: `{"hello":"world", "weight":6.4}`
 
 A block performs a single operation on its inbound messages. This might be something as simple as a sum, or something more complex like performing an HTTP GET request based on the inbound connection.
 
