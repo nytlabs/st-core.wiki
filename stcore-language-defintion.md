@@ -2,7 +2,7 @@
 
 `stcore` consists of _blocks_ and _connections_. `stcore` works by passing messages between blocks along connections. A _message_ can be anything that is valid JSON: numbers, strings, booleans, arrays, and objects. 
 
-A block performs a single operation on its inbound messages. This might be something as simple as a sum, or something more complex like perform an HTTP GET request.
+A block performs a single operation on its inbound messages. This might be something as simple as a sum, or something more complex like performing an HTTP GET request based on the inbound connection.
 
 A block has a set of inbound routes and a set of outbound routes. Data flows from outbound routes and to inbound routes. Each inbound route has a _path_ which defines how data should be extracted from an inbound message and an optional _value_ which sets that route to a constant value. 
 
@@ -10,11 +10,9 @@ Each block operates on the messages it receives following a set of simple rules:
 * a block does not accept new messages until it has processed its current messages.
 * a block does not process its current messages until all its inbound routes are satisfied.
 
-# Stores and Streams
+# Sources
 
-`stcore` provides two additional elements to the language:
-* _store_: maintains state in a number of different ways, including single values, key-value stores, and priority queues.
-* _stream_: provides inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems.
+`stcore` provides an additional elements to the language known as a _source_. Sources represent external entities like stores or streams. For example, a source can be used to maintain state in a number of different ways, including single values, key-value stores, and priority queues. They also provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems.
 
 # Composing
 
