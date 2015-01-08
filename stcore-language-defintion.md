@@ -18,7 +18,7 @@ Each source has a set of associated blocks that provide access to that source. F
 
 # Composing
 
-`stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obeys the rules above. A composed block obeys an additional set of rules:
+`stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obey the block rules above. A composed block obeys an additional set of rules:
 * any _store_ accessed by the composed block is locked until that block has completely finished processing
 * messages entering the composed block generates [promises](http://en.wikipedia.org/wiki/Futures_and_promises) that are resolved before exiting the block.
 
