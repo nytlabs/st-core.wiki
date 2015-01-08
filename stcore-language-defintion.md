@@ -1,6 +1,6 @@
 # Basics
 
-`stcore` consists of blocks and connections. `stcore` works by passing messages between blocks along connections. 
+`stcore` consists of blocks and connections. `stcore` works by passing messages between blocks along connections. A message can be anything that is valid JSON: numbers, strings, booleans, arrays, and objects. 
 
 A block performs a single operation on its inbound messages. This might be something as simple as a sum, or something more complex like perform an HTTP GET request.
 
