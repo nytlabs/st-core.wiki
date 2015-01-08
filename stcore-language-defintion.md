@@ -1,14 +1,16 @@
 # Basics
 
-`stcore` consists of blocks and connections. `stcore` works by passing messages between blocks along connections. Each block operates on the messages it receives following a set of simple rules:
-* a block does not accept new messages until it has processed, and optionally emitted, its current messages.
+`stcore` consists of blocks and connections. `stcore` works by passing messages between blocks along connections. A block performs a single operation on its inbound messages. This might be something as simple as summation, or something more complex like perform an HTTP GET request.
+
+Each block operates on the messages it receives following a set of simple rules:
+* a block does not accept new messages until it has processed its current messages.
 * a block does not process its current messages until all its inbound routes are satisfied.
 
 # Stores and Streams
 
 `stcore` provides two additional elements to the language:
-* _store_: maintain state in a number of different ways, including single values, key-value stores, and priority queues.
-* _stream_: provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems
+* _store_: maintains state in a number of different ways, including single values, key-value stores, and priority queues.
+* _stream_: provides inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems.
 
 # Composing
 
