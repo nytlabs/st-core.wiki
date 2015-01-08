@@ -8,7 +8,7 @@ A block has a set of inbound routes and a set of outbound routes. Data flows fro
 
 # Sources
 
-`stcore` provides an additional elements to the language known as a _source_. Sources represent external entities like stores or streams. For example, a source can be used to maintain state in a number of different ways, including single values, key-value stores, and priority queues. They also provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems.
+`stcore` can also control access to a set of _sources_. Sources represent external entities like stores or streams. For example, a source can be used to maintain state in a number of different ways, including single values, key-value stores, and priority queues. They also provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems.
 
 Each source has a set of associated blocks that provide access to that source. For example the key-value store has, associated with it, get and set blocks that read and write to the source respectively. 
 
