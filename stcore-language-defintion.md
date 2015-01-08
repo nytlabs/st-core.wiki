@@ -18,13 +18,12 @@ Each source has a set of associated blocks that provide access to that source. F
 
 # Composing
 
-`stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obey the block rules above. A composed block obeys an additional set of rules:
+`stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obey the block rules above. A composed block obeys an additional rule:
 * any _store_ accessed by the composed block is locked until that block has completely finished processing
-* messages entering the composed block generates [promises](http://en.wikipedia.org/wiki/Futures_and_promises) that are resolved before exiting the block.
 
 The first rule of a composed block allows the user to create complex atomic operations against a store. For example, a key-value get operation followed by a key-value set operation can be made into a single atomic operation, allowing for complex systems to be designed whilst retaining complete control of shared memory. 
 
-The second rule of a composed block allows the user to design systems to manage asynchronous operations with external resources. For example, outside of a composition if a block polls an HTTP API that introduces network lag, the API would have to return its result before the next poll can occur in order to satisfy the basic block rules. Hence, for every message, `stcore` would have to wait for the network lag before proceeding. Inside a composition, the poll would return a promise that would progress through downstream blocks immediately. The promise must resolve before being emitted from the composed block, meaning that the block only suffers an initial one-time lag from the HTTP API rather than a per-message lag. 
+In addition, messages entering the composed block generate [promises](http://en.wikipedia.org/wiki/Futures_and_promises) that are resolved before exiting the block. This allows the user to design systems to manage asynchronous operations with external resources. For example, outside of a composition if a block polls an HTTP API that introduces network lag, the API would have to return its result before the next poll can occur in order to satisfy the basic block rules. Hence, for every message, `stcore` would have to wait for the network lag before proceeding. Inside a composition, the poll would return a promise that would progress through downstream blocks immediately. The promise must resolve before being emitted from the composed block, meaning that the block only suffers an initial one-time lag from the HTTP API rather than a per-message lag. 
 
 # Grouping
 
