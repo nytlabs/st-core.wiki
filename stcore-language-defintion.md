@@ -36,4 +36,6 @@ In addition, messages entering the composed block generate [promises](http://en.
 
 `stcore` allows for groups of blocks to be collected together and labelled. Unlike composition, this has no effect on the operation of the collection of blocks, but does allow for labelling, re-use, and sharing of useful patterns. 
 
-The grouping mechanism in `stcore` maintains a tree structure. All elements of a pattern live either in the top-level root group or in a lower level group. This means that the grouping mechanism can also be used by front-end clients to implement user sessions, or a Matryoshka-doll like inspection of system elements. This allows the user to control the classic "hairball" problem [typically associated with visual languages](http://blog.davor.se/blog/2012/09/09/Visual-programming/), as components can be neatly packed into groups and explored separately. 
+The grouping mechanism in `stcore` maintains a tree structure. All elements of a pattern live either in the top-level root group or in a lower level group. This means that the grouping mechanism can also be used by front-end clients to implement user sessions, or a Matryoshka-doll like inspection of system elements. 
+
+Grouping also allows the user to control the classic "hairball" problem [typically associated with visual languages](http://blog.davor.se/blog/2012/09/09/Visual-programming/), as components can be neatly packed into groups and explored separately. 
