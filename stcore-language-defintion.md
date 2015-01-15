@@ -1,3 +1,5 @@
+This describes `st-core`'s core values. 
+
 # Blocks, Connections, and Messages
 
 `stcore` consists of _blocks_ and _connections_. `stcore` works by passing messages between blocks along connections. A _message_ can be anything that is valid JSON: 
