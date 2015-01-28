@@ -1,4 +1,4 @@
-'''
+```
 GET    /updates
 GET    /blocks/library
 GET    /sources/library
@@ -35,5 +35,5 @@ GET    /links
 POST   /links
 (X) GET    /links/{id}
 DELETE /links/{id}
-'''
+```
 (X) = not implemented
