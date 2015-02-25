@@ -28,7 +28,7 @@ A block has a set of inbound routes and a set of outbound routes. Data flows fro
 Each block operates on the messages it receives following a set of simple rules:
 * a block does not accept new messages until it has processed its current messages.
 * a block does not operate until all its inbound routes are satisfied.
-* any store or interface accessed by a block is locked until that block has finished processing.
+* any store or interface linked to a block is locked until that block has finished processing.
 
 # Composing
 
