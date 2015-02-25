@@ -1,4 +1,4 @@
-This describes `st-core`'s concepts and values.
+This describes `stcore`'s concepts and values.
 
 # Blocks, Connections, and Messages
 
