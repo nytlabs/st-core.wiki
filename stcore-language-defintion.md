@@ -1,4 +1,4 @@
-This describes `st-core`'s core values. 
+This describes `st-core`'s concepts and values.
 
 # Blocks, Connections, and Messages
 
@@ -8,6 +8,8 @@ This describes `st-core`'s core values.
 * booleans: `true`
 * arrays: `['a','b','c']`
 * objects: `{"hello":"world", "weight":6.4}`
+
+or it can be an error message.
 
 A block performs a single operation on its inbound messages. This might be something as simple as a sum, or something more complex like performing an HTTP GET request.
 
@@ -19,13 +21,13 @@ A block has a set of inbound routes and a set of outbound routes. Data flows fro
 
 # Interfaces
 
-`stcore` can also control access to a set of _interfaces_. Interfaces represent external entities like databases or streams. They provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems. Similarly to stores, Interfaces have associated blocks. For example, the NSQ Interface has a `receive` block that emits messages that arrive at an NSQ topic. -
+`stcore` can also control access to a set of _interfaces_. Interfaces represent external entities like databases or streams. They provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems. Similarly to stores, Interfaces have associated blocks. For example, the NSQ Interface has a `receive` block that emits messages that arrive at an NSQ topic.
 
 # Block Rules
 
 Each block operates on the messages it receives following a set of simple rules:
 * a block does not accept new messages until it has processed its current messages.
-* a block does not proceed until all its inbound routes are satisfied.
+* a block does not operate until all its inbound routes are satisfied.
 * any store or interface accessed by a block is locked until that block has finished processing.
 
 # Composing
