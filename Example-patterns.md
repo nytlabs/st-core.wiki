@@ -1,0 +1,1 @@
+* [[Autoregressive model of order 2 (AR(2))|ar2_example]
