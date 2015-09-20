@@ -15,13 +15,9 @@ A block performs a single operation on its inbound messages. This might be somet
 
 A block has a set of inbound routes and a set of outbound routes. Data flows from outbound routes and to inbound routes. 
 
-# Stores
+# Sources
 
-`stcore` has controls access to a set of basic data structures. Stores can be simple values, key-value stores, lists or priority queues. Each source has a set of associated blocks that provide access to that source. For example the key-value store has, associated with it, `get` and `set` blocks that read and write to the source respectively.
-
-# Interfaces
-
-`stcore` can also control access to a set of _interfaces_. Interfaces represent external entities like databases or streams. They provide inbound or outbound access to streaming mechanisms like websockets, streaming http, or queueing systems. Similarly to stores, Interfaces have associated blocks. For example, the NSQ Interface has a `receive` block that emits messages that arrive at an NSQ topic.
+Any persistent state, or connection to services in the outside world, is represented as a source. `st-core` treats sources separately from the rest of the blocks, as they don't follow the typical block rules as outlined below. Instead, sources have dedicated blocks that provide access - so a `keyValue` source has a `get` block, and a `stream` source has a `receive` block and so on. 
 
 # Block Rules
 
