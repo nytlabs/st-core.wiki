@@ -5,3 +5,6 @@ These are a loose collection of examples. To import these to your local server, 
 * [Fibonacci Sequence](https://gist.github.com/mikedewar/34e226b02b28b7127722) `34e226b02b28b7127722`
 * [Autoregressive Model](https://gist.github.com/mikedewar/c106dfc488127930cd35) `c106dfc488127930cd35`
 * [Moving Average](https://gist.github.com/mikedewar/34eba5cd1405389b9067) `34eba5cd1405389b9067`
+* [Counter](https://gist.github.com/mikedewar/f7b9f0b30beebcc1bf8f) `f7b9f0b30beebcc1bf8f`
+* [Poisson Process](https://gist.github.com/mikedewar/8206405c7e687ce5103c) `8206405c7e687ce5103c`
+* [Initial Condition](https://gist.github.com/mikedewar/dc8a89c16b640381c9c2) `dc8a89c16b640381c9c2`
