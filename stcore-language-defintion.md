@@ -26,14 +26,6 @@ Each block operates on the messages it receives following a set of simple rules:
 * a block does not operate until all its inbound routes are satisfied.
 * any store or interface linked to a block is locked until that block has finished processing.
 
-# Composing
-
-`stcore` consists of a limited set of basic building blocks that can be used to create new blocks that perform more complex operations. By composing a new block using the base `stcore` blocks, you are able to create new [first-class](http://en.wikipedia.org/wiki/First-class_citizen) blocks that operate as a single block that obey the block rules above.
-
-The third block rule allows the user to create multiple-step atomic operations against a store or an interface. For example, a key-value `get` operation followed by a key-value `set` operation can be made into a single atomic operation, allowing for complex systems to be designed whilst retaining complete control of shared memory. 
-
-In addition, messages entering the composed block generate [promises](http://en.wikipedia.org/wiki/Futures_and_promises) that are resolved before exiting the block. This allows the user to design systems to manage asynchronous operations with external resources. For example, outside of a composition if a block polls an HTTP API that introduces network lag, the API would have to return its result before the next poll can occur in order to satisfy the basic block rules. Hence, for every message, `stcore` would have to wait for the network lag before proceeding. Inside a composition, the poll would return a promise that would progress through downstream blocks immediately. The promise must resolve before being emitted from the composed block, meaning that the block only suffers an initial one-time lag from the HTTP API rather than a per-message lag. 
-
 # Grouping
 
 `stcore` allows for groups of blocks to be collected together and labelled. Unlike composition, this has no effect on the operation of the collection of blocks, but does allow for labelling, re-use, and sharing of useful patterns. 
