@@ -8,3 +8,6 @@ These are a loose collection of examples. To import these to your local server, 
 * [Counter](https://gist.github.com/mikedewar/f7b9f0b30beebcc1bf8f) `f7b9f0b30beebcc1bf8f`
 * [Poisson Process](https://gist.github.com/mikedewar/8206405c7e687ce5103c) `8206405c7e687ce5103c`
 * [Initial Condition](https://gist.github.com/mikedewar/dc8a89c16b640381c9c2) `dc8a89c16b640381c9c2`
+* [Control Blocks](https://gist.github.com/mikedewar/4191f166f0e2ae3e0cb0) `4191f166f0e2ae3e0cb0`
+* [Blocking and Pressure](https://gist.github.com/mikedewar/b0fddd6e1e66a7887f2d) `b0fddd6e1e66a7887f2d`
+* [an HTTP server](https://gist.github.com/mikedewar/c7f20ba4184ebf796d83) `c7f20ba4184ebf796d83`
