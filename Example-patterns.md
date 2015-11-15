@@ -13,4 +13,3 @@ These are a loose collection of examples. To import these to your local server, 
 * [Blocking and Pressure](https://gist.github.com/mikedewar/b0fddd6e1e66a7887f2d) `b0fddd6e1e66a7887f2d`
 * [an HTTP server](https://gist.github.com/mikedewar/c7f20ba4184ebf796d83) `c7f20ba4184ebf796d83`
 * [an HTTP pubsub](https://gist.github.com/mikedewar/7d4d78fcc62a238cff1c) `7d4d78fcc62a238cff1c`
-* [Histogram](https://gist.github.com/nikhan/4afe310d3c42cd054805) `4afe310d3c42cd054805`
